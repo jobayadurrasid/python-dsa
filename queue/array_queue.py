@@ -2,11 +2,11 @@ class Queue:
     def __init__(self):
         self.queue = []
 
-    def add(self,data):
+    def enqueue(self,data):
         self.queue.append(data)
         return self.queue
 
-    def remove(self):
+    def dequeue(self):
         if self.queue:
             return self.queue.pop(0)
             
@@ -14,12 +14,18 @@ class Queue:
     def dispaly(self):
         print(self.queue)
 
+    def size(self):
+        return len(self.queue)
+
+    def is_empty(self):
+        return not self.queue
+
 
 
 
 Q = Queue()
 
-print(Q.add(10))
-print(Q.remove())
-print(Q.remove())
+print(Q.enqueue(10))
+print(Q.dequeue())
+print(Q.dequeue())
 Q.dispaly()
